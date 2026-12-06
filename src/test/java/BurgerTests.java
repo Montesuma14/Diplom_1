@@ -59,7 +59,6 @@ public class BurgerTests {
 
     @Test
     public void moveIngredientTest() {
-
         Ingredient first = Mockito.mock(Ingredient.class);
         Ingredient second = Mockito.mock(Ingredient.class);
         Ingredient third = Mockito.mock(Ingredient.class);
