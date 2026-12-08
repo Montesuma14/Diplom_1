@@ -9,6 +9,8 @@ import praktikum.Burger;
 import praktikum.Ingredient;
 import praktikum.IngredientType;
 
+import java.util.List;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
 
@@ -39,8 +41,7 @@ public class BurgerTests {
     public void addIngredientTest() {
         burger.addIngredient(ingredient);
 
-        assertEquals(1, burger.ingredients.size());
-        assertSame(ingredient, burger.ingredients.get(0));
+        assertEquals(List.of(ingredient), burger.ingredients);
     }
 
     @Test
@@ -53,8 +54,7 @@ public class BurgerTests {
 
         burger.removeIngredient(0);
 
-        assertEquals(1, burger.ingredients.size());
-        assertSame(secondIngredient, burger.ingredients.get(0));
+        assertEquals(List.of(secondIngredient), burger.ingredients);
     }
 
     @Test
@@ -69,9 +69,7 @@ public class BurgerTests {
 
         burger.moveIngredient(0, 2);
 
-        assertSame(second, burger.ingredients.get(0));
-        assertSame(third, burger.ingredients.get(1));
-        assertSame(first, burger.ingredients.get(2));
+        assertEquals(List.of(second, third, first), burger.ingredients);
     }
 
     @Test
